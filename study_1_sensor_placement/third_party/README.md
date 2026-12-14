@@ -1,0 +1,3 @@
+# External QRS detector dependency
+
+The original study used Hooman Sedghamiz's BioSigKit `Algorithms/pan_tompkin.m` from commit `6a6c18ff1f0dcdc79a5cf7be8b6df707eaef3a6e` ([repository](https://github.com/hooman650/BioSigKit)). The supplied provenance records MIT licensing, but the original license file was not included in the export. Obtain the detector and its license from that revision and place them in this directory before running MATLAB evaluation. Expected SHA-256 of `pan_tompkin.m`: `8258501D67E83FD9164960C423CC7CA9D92A6DF2090C86F60D057FFECEA730F9`. The local wrapper adds offline edge handling and peak refinement. This dependency is not redistributed in this review package.

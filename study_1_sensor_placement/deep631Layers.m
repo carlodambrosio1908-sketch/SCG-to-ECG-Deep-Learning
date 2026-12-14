@@ -1,0 +1,19 @@
+function layers=deep631Layers(networkName,C)
+% Exact architecture of Studio_RNN1_RNN2_Live/workingNetworkLayers.m.
+validateattributes(C,{'numeric'},{'scalar','integer','positive'});
+assert(mod(C,3)==0,'Position:Input','Three channels per accelerometer are required.');
+networkName=string(networkName);
+if networkName=="RNN2"
+    layers=[sequenceInputLayer(C); bilstmLayer(64,'OutputMode','sequence'); ...
+        dropoutLayer(.20); bilstmLayer(32,'OutputMode','sequence'); reluLayer; ...
+        fullyConnectedLayer(16); reluLayer; dropoutLayer(.10); ...
+        fullyConnectedLayer(1); regressionLayer];
+elseif networkName=="RNN3"
+    layers=[sequenceInputLayer(C); bilstmLayer(64,'OutputMode','sequence'); ...
+        reluLayer; bilstmLayer(32,'OutputMode','sequence'); reluLayer; ...
+        fullyConnectedLayer(16); reluLayer; dropoutLayer(.10); ...
+        fullyConnectedLayer(1); regressionLayer];
+else
+    error('Deep631:Network','Use RNN2 or RNN3.');
+end
+end

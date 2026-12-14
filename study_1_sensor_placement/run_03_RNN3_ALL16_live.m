@@ -1,0 +1,2 @@
+root=fileparts(mfilename('fullpath')); addpath(root,'-begin');
+files=runPositionStudy(root,"RNN3","all16");
