@@ -1,0 +1,33 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECG di test: confronto interattivo</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui;margin:0;background:#f2f6f8;color:#142d3a}main{max-width:1400px;margin:auto;padding:30px}h1{font-size:29px}.controls{display:flex;gap:16px;flex-wrap:wrap;background:white;padding:18px;border-radius:12px}label{display:grid;gap:6px}select,input,button{font:inherit;padding:8px}button{cursor:pointer}.panel{margin:20px 0;background:white;border-radius:12px;padding:20px}canvas{width:100%;height:430px;display:block}.ref{color:#1c2938}.pred{color:#d11a45}#metrics{line-height:1.8}p{line-height:1.6}.note{font-size:14px;color:#465d6b}@media(max-width:700px){main{padding:14px}canvas{height:300px}}
+</style><main><h1>ECG riferimento e ricostruzione sul test</h1>
+<p>Modelli congelati, selezionati dalla sola validation Multichannel/Kaisti. CEBS e test esterno. Nessuno spostamento temporale o inversione delle predizioni.</p>
+<div class="controls"><label>Dataset<select id="dataset"></select></label><label>Soggetto<select id="subject"></select></label>
+<label>Finestra<select id="window"></select></label><label>Ampiezza<select id="scale"><option value="auto">Automatica</option><option value="fixed">Fissa ±1,5</option></select></label>
+<button id="previous">← Precedente</button><button id="next">Successiva →</button><button id="play">Riproduci finestre</button></div>
+<div class="panel"><div id="metrics"></div><p><span class="ref">━ ECG riferimento</span> &nbsp; <span class="pred">━ ECG ricostruito</span></p><canvas id="plot"></canvas><div id="windowMetrics"></div></div>
+<p class="note">Le finestre sono tutte disponibili e ordinate nel tempo. La visualizzazione usa un campione ogni due, senza cambiare i punteggi, calcolati a 250 Hz. QRS di riferimento automatici, non certificati. HR MAE va letto con la copertura HR.</p></main>
+<script src="interactive_data.js"></script><script>
+const cases=window.MIXED_CASES, $=id=>document.getElementById(id);let current,playing=null;
+function fill(el,values){el.replaceChildren(...values.map(v=>{const o=document.createElement('option');o.value=v.value??v;o.textContent=v.text??v;return o}))}
+function number(v,d=3){return v==null||!Number.isFinite(v)?'n.d.':v.toFixed(d)}
+fill($('dataset'),[...new Set(cases.map(c=>c.dataset))]);
+function dataset(){fill($('subject'),cases.map((c,i)=>({c,i})).filter(x=>x.c.dataset===$('dataset').value).map(x=>({value:x.i,text:x.c.subject})));subject()}
+function subject(){current=cases[+$('subject').value];fill($('window'),current.Y.map((_,i)=>({value:i,text:(i+1)+' / '+current.Y.length})));draw()}
+function draw(){const c=current,w=+$('window').value,y=c.Y[w],p=c.P[w],canvas=$('plot'),ctx=canvas.getContext('2d'),ratio=devicePixelRatio||1;
+ const width=canvas.clientWidth,height=canvas.clientHeight;canvas.width=width*ratio;canvas.height=height*ratio;ctx.scale(ratio,ratio);ctx.clearRect(0,0,width,height);
+ const left=62,right=22,top=18,bottom=42,cw=width-left-right,ch=height-top-bottom,limit=$('scale').value==='fixed'?1.5:Math.max(1.25,...y.map(Math.abs),...p.map(Math.abs))*1.06;
+ const X=i=>left+(i*c.sampleStepSeconds/4)*cw,Y=v=>top+(limit-v)/(2*limit)*ch;
+ ctx.font='13px system-ui';ctx.strokeStyle='#d3dfe6';ctx.fillStyle='#415968';ctx.lineWidth=1;
+ for(let t=0;t<=4;t++){const x=left+t/4*cw;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+ch);ctx.stroke();ctx.fillText(t+' s',x-8,top+ch+25)}
+ for(let v=-1;v<=1;v+=.5){if(Math.abs(v)>limit)continue;ctx.beginPath();ctx.moveTo(left,Y(v));ctx.lineTo(width-right,Y(v));ctx.stroke();ctx.fillText(v.toFixed(1),12,Y(v)+4)}
+ for(const [values,color] of [[y,'#1c2938'],[p,'#d11a45']]){ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.beginPath();values.forEach((v,i)=>{if(i)ctx.lineTo(X(i),Y(v));else ctx.moveTo(X(i),Y(v))});ctx.stroke()}
+ $('metrics').textContent=c.network+' · fold '+c.fold+' · '+c.dataset+' '+c.subject+' · epoca '+c.selectedEpoch+' | Soggetto: r '+number(c.correlation)+', F1 50 ms '+number(c.F1_50ms)+', HR MAE '+number(c.hrMaeBpm,2)+' bpm, copertura '+number(100*c.hrCoverage,0)+'%';
+ $('windowMetrics').textContent='Finestra '+(w+1)+'/'+c.Y.length+' · inizio '+number(c.startTimes[w],2)+' s · r '+number(c.windowCorrelation[w])+' · RMSE '+number(c.windowRMSE[w],4);
+}
+function step(n){const el=$('window');el.selectedIndex=(el.selectedIndex+n+el.options.length)%el.options.length;draw()}
+$('dataset').onchange=dataset;$('subject').onchange=subject;$('window').onchange=draw;$('scale').onchange=draw;$('previous').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('play').onclick=()=>{if(playing){clearInterval(playing);playing=null;$('play').textContent='Riproduci finestre'}else{playing=setInterval(()=>step(1),600);$('play').textContent='Ferma'}};addEventListener('resize',draw);dataset();
+</script></html>
