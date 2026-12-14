@@ -1,0 +1,53 @@
+{
+  "selection_report_copied": 436,
+  "original_matlab_files_received": 119,
+  "matlab_files_in_package": 116,
+  "position_configurations": 51,
+  "position_fold_rows": 255,
+  "position_oof_rows": 459,
+  "generalization_model_participant_rows": 357,
+  "generalization_participant_network_rows": 117,
+  "checks": [
+    "recomputed all 51 position correlation means and sample SDs from original participant rows",
+    "recomputed CEBS participant-averaged correlation, HR MAE and QRS F1 means and sample SDs for all networks",
+    "checked 2835 FIR coefficients in each cached MAT file"
+  ],
+  "filter_files": [
+    {
+      "file": "matlab/study_1_sensor_placement/reference/Maiorana_FIR_numerico.mat",
+      "numerator_shape": [
+        2835,
+        1
+      ],
+      "coefficients": 2835
+    },
+    {
+      "file": "matlab/study_2_cross_dataset/reference/Maiorana_FIR_numerico.mat",
+      "numerator_shape": [
+        2835,
+        1
+      ],
+      "coefficients": 2835
+    }
+  ],
+  "changed_files": [
+    "results/original/study_1_sensor_placement/BASE_SHA256.csv",
+    "matlab/study_1_sensor_placement/positionConfig.m",
+    "results/original/study_1_sensor_placement/results/summary/OOF_subject_metrics.csv",
+    "results/original/study_2_cross_dataset/manifests/subjects.csv",
+    "matlab/study_2_cross_dataset/mixedThreeConfig.m",
+    "results/original/study_2_cross_dataset/results/run_5bf4b30b577d/recovery/validated_models.csv"
+  ],
+  "omitted_from_review_package": [
+    "study_1_sensor_placement/LEGGIMI.md",
+    "study_1_sensor_placement/VERIFICA_ESEGUITA.md",
+    "study_1_sensor_placement/reference/Script_SCG_GCG_2_ECG_v2_tesi_RNN1_only.m",
+    "study_1_sensor_placement/third_party/PROVENANCE.md",
+    "study_1_sensor_placement/third_party/pan_tompkin.m",
+    "study_2_cross_dataset/INIZIA_QUI.md",
+    "study_2_cross_dataset/README.md",
+    "study_2_cross_dataset/legacy/third_party/PROVENANCE.md",
+    "study_2_cross_dataset/legacy/third_party/pan_tompkin.m"
+  ],
+  "matlab_runtime_test": "not run; MATLAB and original datasets/checkpoints unavailable"
+}
