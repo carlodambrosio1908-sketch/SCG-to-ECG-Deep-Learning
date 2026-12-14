@@ -1,0 +1,2 @@
+epoch,testCorrMean,testRmseMean,testHrErrorMeanBpm,hrValid,validationWindows,hrCoverage,qrsF1,rrRmseMs,rrCoverage,trainCorrMean,trainRmseMean,trainStdRatio,validationStdRatio,trainSkill,validationSkill,validationBaselineRmse
+16,0.334176366916468,0.176362566019079,15.0829751886471,6,6,1,0.76984126984127,12.2798420408385,0.517730496453901,0.96742129436955,0.047362505119859,0.95012546581315,0.639849089269739,0.935426220860547,0.0179635894212875,0.177968284409687
