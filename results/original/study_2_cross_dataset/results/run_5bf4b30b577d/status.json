@@ -1,0 +1,9 @@
+{
+  "state": "complete",
+  "models": 15,
+  "sourceOOFEvaluations": 57,
+  "CEBSEvaluations": 300,
+  "CEBSSubjects": 20,
+  "CEBSUsedForTraining": false,
+  "updatedUTC": "2026-10-28T01:31:46Z"
+}

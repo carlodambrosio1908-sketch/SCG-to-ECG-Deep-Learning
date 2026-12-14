@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": 663,
+  "modelsVerifiedUnchanged": 15,
+  "modelCaseHashesMatched": 357,
+  "officialSummaryRows": 63,
+  "extendedSummaryRows": 306,
+  "uniquePeople": 39,
+  "signalCases": 357,
+  "signalWindows": 21063,
+  "gifFiles": 60,
+  "evaluationsWithMissingRR": 15,
+  "privacyScan": "PASS",
+  "assetLinks": "PASS"
+}
